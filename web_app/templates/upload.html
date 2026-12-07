@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card narrow">
+  <h1>Find similar products</h1>
+  <p>Upload a photo of a T-shirt, shirt, top, jeans, shoes, heels, handbag, backpack or watch and we'll show you the closest matches in our store.</p>
+  <form method="post" action="{{ url_for('search') }}" enctype="multipart/form-data">
+    <label>Photo (JPG or PNG, max 5 MB)
+      <input type="file" name="photo" accept=".jpg,.jpeg,.png" required onchange="preview(this)">
+    </label>
+    <img id="preview" alt="" hidden>
+    <label>Show products for
+      <select name="gender">
+        <option value="">Everyone</option>
+        {% for g in genders %}<option>{{ g }}</option>{% endfor %}
+      </select>
+    </label>
+    <button>Search</button>
+  </form>
+  <p class="small">Your photo is only used for this search and is not stored.</p>
+</section>
+<script>
+function preview(input) {
+  const img = document.getElementById('preview');
+  if (input.files[0]) { img.src = URL.createObjectURL(input.files[0]); img.hidden = false; }
+}
+</script>
+{% endblock %}

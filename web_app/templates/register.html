@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Register - StyleMatch{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Create an account</h1>
+  <form method="post">
+    <label>Username <input name="username" minlength="3" required></label>
+    <label>Password (8+ characters) <input name="password" type="password" minlength="8" required></label>
+    <button>Register</button>
+  </form>
+  <p>Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+</section>
+{% endblock %}

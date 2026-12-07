@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Results - StyleMatch{% endblock %}
+{% block content %}
+<section class="card summary">
+  <img class="query" src="{{ preview }}" alt="Your photo">
+  <div>
+  {% if confident %}
+    <h1>Looks like: {{ r.category }}</h1>
+    <p>Confidence {{ (r.confidence * 100)|round|int }}%. Here are the closest {{ r.category|lower }} in our catalogue{% if gender %} for {{ gender|lower }}{% endif %}.</p>
+  {% else %}
+    <h1>We're not sure what this is</h1>
+    <p>Our best guess is <b>{{ r.category }}</b> ({{ (r.confidence * 100)|round|int }}%), so we're showing visually similar items from every category.</p>
+  {% endif %}
+  <p class="small">Other possibilities:
+    {% for t in r.top3[1:] %}{{ t.category }} ({{ (t.probability * 100)|round|int }}%){% if not loop.last %}, {% endif %}{% endfor %}
+  </p>
+  </div>
+</section>
+
+<section class="grid">
+  {% for item in r.recommendations %}
+    <article class="product">
+      <img src="{{ url_for('static', filename='catalogue/' ~ item.id ~ '.jpg') }}" alt="{{ item.name }}">
+      <h3>{{ item.name }}</h3>
+      <p class="small">{{ item.type }} · {{ item.colour }} · {{ item.gender }}</p>
+      <p class="small">Match {{ (item.similarity * 100)|round|int }}%</p>
+    </article>
+  {% else %}
+    <p>No matching products found - try a different filter.</p>
+  {% endfor %}
+</section>
+<p><a href="{{ url_for('index') }}">← Search again</a></p>
+{% endblock %}
