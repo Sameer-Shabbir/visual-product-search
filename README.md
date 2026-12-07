@@ -20,6 +20,9 @@ Three models were tuned with GridSearchCV and stratified 5-fold cross-validation
 
 Similarity search: 86% of the top-5 recommendations are the same product type as the query.
 
+Photos of products the store doesn't sell (e.g. a cap) are caught by a match-score check – see
+`notebooks/out_of_scope_check.py` for how the 0.5 threshold was chosen.
+
 ## Project structure
 
 ```
