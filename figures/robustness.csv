@@ -1,0 +1,4 @@
+Model,Colour only (48),Shape/HOG only (1944),Both (1992)
+KNN,0.522,0.894,0.895
+SVM,0.517,0.906,0.907
+Random Forest,0.57,0.896,0.9

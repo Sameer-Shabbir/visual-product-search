@@ -1,0 +1,4 @@
+Model,Best parameters,CV macro-F1
+KNN,"{'model__n_neighbors': 9, 'model__weights': 'distance', 'pca__n_components': 50}",0.895
+SVM,"{'model__C': 1, 'model__gamma': 0.001, 'pca__n_components': 100}",0.916
+Random Forest,"{'model__max_depth': None, 'model__min_samples_leaf': 1, 'model__n_estimators': 300, 'pca__n_components': 100}",0.901

@@ -1,0 +1,4 @@
+Model,Train acc,CV acc,CV acc std,CV precision,CV recall,CV F1
+KNN,1.0,0.896,0.012,0.898,0.896,0.895
+SVM,0.959,0.916,0.005,0.919,0.916,0.916
+Random Forest,1.0,0.902,0.009,0.905,0.902,0.901
