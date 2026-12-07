@@ -1,0 +1,12 @@
+numpy
+pandas
+scikit-learn
+scikit-image
+pillow
+matplotlib
+seaborn
+joblib
+flask
+requests
+jupyter
+pytest
