@@ -103,3 +103,20 @@ def test_full_search_flow(web_client):
     assert r.status_code == 200
     assert b"Match" in r.data
     assert b"Confidence" in web_client.get("/history").data
+
+
+CAP = os.path.join(ROOT, "tests", "fixtures", "cap_1656.jpg")   # caps are not a type we sell
+
+
+def test_api_returns_match_score(api_client):
+    r = api_client.post("/api/predict", headers=KEY,
+                        data={"image": (io.BytesIO(image_bytes()), "a.jpg")})
+    assert r.get_json()["match_score"] >= web.MATCH_THRESHOLD
+
+
+def test_unsupported_product_is_not_matched(web_client):
+    register_and_login(web_client)
+    with open(CAP, "rb") as f:
+        r = web_client.post("/search", data={"photo": (io.BytesIO(f.read()), "cap.jpg")})
+    assert b"don&#39;t seem to sell" in r.data or b"don't seem to sell" in r.data
+    assert b"Not recognised" in web_client.get("/history").data

@@ -26,6 +26,9 @@ app.config.update(
 
 ALLOWED = {"jpg", "jpeg", "png"}
 CONFIDENCE_THRESHOLD = 0.5   # below this we don't trust the predicted category
+MATCH_THRESHOLD = 0.5        # below this the photo probably isn't a product type we sell
+SUPPORTED = ["T-shirts", "shirts", "tops", "jeans", "casual shoes", "sports shoes",
+             "heels", "handbags", "backpacks", "watches"]
 GENDERS = ["Men", "Women", "Boys", "Girls"]
 
 
@@ -138,6 +141,13 @@ def search():
     image = file.read()
     try:
         result = call_model(image, file.filename, gender=gender)
+        if result["match_score"] < MATCH_THRESHOLD:
+            # rule: nothing in the catalogue looks like this - don't pretend we have a match
+            db().execute("INSERT INTO searches (user_id, predicted, confidence) VALUES (?, ?, ?)",
+                         (session["user_id"], "Not recognised", result["confidence"]))
+            db().commit()
+            return render_template("not_found.html", supported=SUPPORTED,
+                                   preview="data:image/jpeg;base64," + base64.b64encode(image).decode())
         confident = result["confidence"] >= CONFIDENCE_THRESHOLD
         if confident:
             # rule: when the model is confident, only recommend items of the same type

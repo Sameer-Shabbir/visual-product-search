@@ -18,11 +18,15 @@ bundle = joblib.load(os.path.join(HERE, "model.joblib"))
 catalogue = bundle["catalogue"]
 
 
-def similar_items(x, top_k, category=None, gender=None):
-    """Cosine similarity between the query and every catalogue item, with optional filters."""
+def similarities(x):
+    """Cosine similarity between the query and every catalogue item."""
     q = bundle["embedder"].transform(x)[0]
     vecs = bundle["catalogue_vectors"]
-    sims = vecs @ q / (np.linalg.norm(vecs, axis=1) * np.linalg.norm(q) + 1e-9)
+    return vecs @ q / (np.linalg.norm(vecs, axis=1) * np.linalg.norm(q) + 1e-9)
+
+
+def similar_items(sims, top_k, category=None, gender=None):
+    """Top matches, with optional category / gender filters."""
 
     mask = np.ones(len(catalogue), dtype=bool)
     if category:
@@ -66,12 +70,18 @@ def predict():
     ranked = np.argsort(-probs)
     labels = bundle["labels"]
 
+    sims = similarities(x)
+    # how close the photo is to its 5 nearest catalogue items (any category) -
+    # low values suggest a product type the store doesn't sell
+    match_score = float(np.sort(sims)[-5:].mean())
+
     return jsonify(
         model=bundle["model_name"],
         category=labels[ranked[0]],
         confidence=round(float(probs[ranked[0]]), 3),
+        match_score=round(match_score, 3),
         top3=[{"category": labels[i], "probability": round(float(probs[i]), 3)} for i in ranked[:3]],
-        recommendations=similar_items(x, top_k,
+        recommendations=similar_items(sims, top_k,
                                       category=request.form.get("category") or None,
                                       gender=request.form.get("gender") or None),
     )

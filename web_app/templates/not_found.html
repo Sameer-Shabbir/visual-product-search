@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}No match - StyleMatch{% endblock %}
+{% block content %}
+<section class="card summary">
+  <img class="query" src="{{ preview }}" alt="Your photo">
+  <div>
+    <h1>We don't seem to sell anything like this</h1>
+    <p>Nothing in our catalogue is a close enough match to your photo. At the moment we can search for:
+      {{ supported|join(', ') }}.</p>
+    <p class="small">If it is one of these, try a clearer photo of just the item on a plain background.</p>
+  </div>
+</section>
+<p><a href="{{ url_for('index') }}">← Search again</a></p>
+{% endblock %}
