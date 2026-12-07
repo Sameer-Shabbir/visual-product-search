@@ -71,6 +71,10 @@ curl -H "X-API-Key: dev-key-change-me" -F image=@shoe.jpg http://127.0.0.1:5001/
 
 `GET /api/health` – status, model name and catalogue size.
 
+## Speed
+
+With the API running: `python model_api/benchmark.py` – median response about 8 ms per image.
+
 ## Tests
 
 ```bash
